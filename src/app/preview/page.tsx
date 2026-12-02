@@ -470,31 +470,23 @@ export default function Preview() {
         onClose={() => setIsModalOpen(false)}
         variant={modalVariant}
         size={modalSize}
-        title={`${modalVariant.charAt(0).toUpperCase() + modalVariant.slice(1)} Modal`}
-      >
-        <div style={{ textAlign: 'center', padding: '1rem 0' }}>
-          <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>
-            {modalVariant === 'primary' && '🎯'}
-            {modalVariant === 'secondary' && '⚡'}
-            {modalVariant === 'success' && '✅'}
-            {modalVariant === 'warning' && '⚠️'}
-            {modalVariant === 'danger' && '🚨'}
-          </div>
-          <h3 style={{ margin: '0 0 1rem 0', fontSize: '1.5rem' }}>
-            This is a {modalVariant} modal
-          </h3>
-          <p style={{ margin: '0 0 1.5rem 0', color: 'var(--muted)' }}>
-            You can close this modal by clicking the X button, pressing the Escape key, or clicking outside the modal.
-          </p>
-          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Button variant={modalVariant} onClick={() => setIsModalOpen(false)}>
-              Confirm
-            </Button>
+        title={`${modalVariant.charAt(0).toUpperCase() + modalVariant.slice(1)} modal`}
+        description={`A ${modalSize === 'sm' ? 'small' : modalSize === 'lg' ? 'large' : 'medium'} dialog using the ${modalVariant} accent.`}
+        footer={
+          <>
             <Button variant="secondary" onClick={() => setIsModalOpen(false)}>
               Cancel
             </Button>
-          </div>
-        </div>
+            <Button variant={modalVariant} onClick={() => setIsModalOpen(false)}>
+              Confirm
+            </Button>
+          </>
+        }
+      >
+        <p className="text-sm leading-relaxed text-foreground">
+          You can close this modal with the close button, the Escape key, or by clicking the backdrop.
+          Focus stays inside the dialog while it is open and returns to the button that opened it.
+        </p>
       </Modal>
 
       <section style={{ marginTop: '3rem' }}>
