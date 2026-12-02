@@ -5,12 +5,14 @@ import Avatar from "@/components/ui/Avatar/Avatar";
 import Card from "@/components/ui/Card/Card";
 import Icon from "@/components/ui/Icon/Icon";
 import Modal from "@/components/ui/Modal/Modal";
+import Badge from "@/components/ui/Badge/Badge";
 import { Star, Rocket, Gem, Target, Zap, Check, AlertTriangle, Flame, Home, Settings, ThumbsUp, Bell, Trash2, FileText, Camera, Paperclip, BarChart3, Link2, Circle } from "lucide-react";
 
 export default function Preview() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalVariant, setModalVariant] = useState<'primary' | 'secondary' | 'success' | 'danger' | 'warning'>('primary');
   const [modalSize, setModalSize] = useState<'sm' | 'md' | 'lg'>('md');
+  const [tags, setTags] = useState(['React', 'Next.js', 'Tailwind', 'TypeScript']);
 
   const openModal = (variant: typeof modalVariant, size: typeof modalSize = 'md') => {
     setModalVariant(variant);
@@ -488,6 +490,67 @@ export default function Preview() {
           Focus stays inside the dialog while it is open and returns to the button that opened it.
         </p>
       </Modal>
+
+      <section style={{ marginTop: '3rem' }}>
+        <h2 style={{ fontSize: '2rem', marginBottom: '1rem' }}>Badge Component</h2>
+        <p style={{ marginBottom: '1.5rem', maxWidth: '500px' }}>
+          Compact labels for statuses, categories, and tags, with optional removal and disabled states.
+        </p>
+
+        <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem' }}>Variants</h3>
+        <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '2rem', flexWrap: 'wrap', alignItems: 'center' }}>
+          <Badge variant="primary">Primary</Badge>
+          <Badge variant="secondary">Secondary</Badge>
+          <Badge variant="success">Success</Badge>
+          <Badge variant="warning">Warning</Badge>
+          <Badge variant="danger">Danger</Badge>
+        </div>
+
+        <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem' }}>Sizes</h3>
+        <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '2rem', flexWrap: 'wrap', alignItems: 'center' }}>
+          <Badge size="sm">Small</Badge>
+          <Badge size="md">Medium</Badge>
+          <Badge size="lg">Large</Badge>
+        </div>
+
+        <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem' }}>Removable Tags</h3>
+        <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
+          {tags.map((tag) => (
+            <Badge key={tag} variant="primary" onRemove={() => setTags(tags.filter((t) => t !== tag))}>
+              {tag}
+            </Badge>
+          ))}
+          {tags.length === 0 && (
+            <Button variant="secondary" onClick={() => setTags(['React', 'Next.js', 'Tailwind', 'TypeScript'])}>
+              Reset Tags
+            </Button>
+          )}
+        </div>
+
+        <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem' }}>Disabled States</h3>
+        <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '2rem', flexWrap: 'wrap', alignItems: 'center' }}>
+          <Badge variant="primary" disabled>Primary</Badge>
+          <Badge variant="secondary" disabled>Secondary</Badge>
+          <Badge variant="success" disabled onRemove={() => {}}>Success</Badge>
+          <Badge variant="warning" disabled onRemove={() => {}}>Warning</Badge>
+          <Badge variant="danger" disabled onRemove={() => {}}>Danger</Badge>
+        </div>
+
+        <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem' }}>Practical Example</h3>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+          {[
+            { name: 'Build pipeline', status: 'Passing', variant: 'success' as const },
+            { name: 'Dependency audit', status: '3 warnings', variant: 'warning' as const },
+            { name: 'E2E tests', status: 'Failing', variant: 'danger' as const },
+            { name: 'Docs deploy', status: 'Queued', variant: 'secondary' as const }
+          ].map((item) => (
+            <div key={item.name} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '2rem', padding: '0.75rem 1rem', backgroundColor: 'var(--surface)', borderRadius: '0.5rem', minWidth: '320px' }}>
+              <span style={{ fontWeight: '500', color: 'var(--foreground)' }}>{item.name}</span>
+              <Badge variant={item.variant} size="sm">{item.status}</Badge>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <section style={{ marginTop: '3rem' }}>
         <h2 style={{ fontSize: '2rem', marginBottom: '1rem' }}>Typography Hierarchy</h2>
